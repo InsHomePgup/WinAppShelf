@@ -10,13 +10,17 @@ Windows 日常软件货架。只走 [winget](https://github.com/microsoft/winget
 
 | 层 | 选择 | 说明 |
 |---|---|---|
-| 壳 | Tauri 2 + Rust | WebView2；`src-tauri` 里 spawn `winget` |
+| 壳 | Tauri 2 + Rust | WebView2 |
 | 前端 | Vue 3 + Vite + TypeScript | 替换现在的 vanilla `src/` |
 | UI | [shadcn-vue](https://www.shadcn-vue.com/) | 组件拷进仓库；底层 [Reka UI](https://reka-ui.com/) + Tailwind CSS v4 |
+| 状态 | Pinia | 货架、已装、安装队列 |
+| 路由 | Vue Router（`createWebHashHistory`） | 货架 / 详情 / 更新；Tauri 用 hash，不要 history |
+| winget | Rust `std::process::Command` | 只在 `#[tauri::command]` 里 spawn；进度用 `emit` |
 | 包管理 | pnpm | |
-| IPC | `@tauri-apps/api` | `invoke` / `listen`，不走 HTTP |
+| IPC | `@tauri-apps/api` | `invoke` / `listen`，前端不直接跑进程 |
 
-明确不用：TDesign、Naive UI、Element Plus、Ant Design Vue、UnoCSS（和 Tailwind 只留一套）。
+明确不用：TDesign、Naive UI、Element Plus、Ant Design Vue、UnoCSS、`tauri-plugin-shell`（前端 spawn）。
+
 
 包标识：`com.inshomepgup.winappshelf`
 
