@@ -1,10 +1,10 @@
-# Win App Store
+# WinAppShelf
 
-Windows 日常软件商店壳。只走 [winget](https://github.com/microsoft/winget-cli)，货架是自己维护的目录，不是把 `winget search` 整库倒进界面。
+Windows 日常软件货架。只走 [winget](https://github.com/microsoft/winget-cli)，目录自己维护，不是把 `winget search` 整库倒进界面。
 
 当前只是 Tauri 2 空壳：窗口能开、Rust ↔ WebView IPC 能通。界面、目录、安装/升级都还没做。
 
-仓库：https://github.com/InsHomePgup/win-app-store
+仓库：https://github.com/InsHomePgup/WinAppShelf
 
 ## 产品边界
 
@@ -29,7 +29,7 @@ Windows 日常软件商店壳。只走 [winget](https://github.com/microsoft/win
 | 前端 | Vite + vanilla TypeScript | 方便后面换成 Vue + TDesign |
 | 后端 | Rust（`src-tauri`） | 以后在这里 spawn `winget` |
 
-包标识：`com.inshomepgup.winappstore`
+包标识：`com.inshomepgup.winappshelf`
 
 ## 开发
 
@@ -51,7 +51,7 @@ pnpm tauri build
 ## 目录
 
 ```
-win-app-store/
+WinAppShelf/
 ├── index.html          # 前端入口
 ├── src/                # 页面（现在是模板 greet，可整页替换）
 ├── src-tauri/
