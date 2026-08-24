@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    appshelf_lib::run()
+    win_app_store_lib::run()
 }
