@@ -2,9 +2,23 @@
 
 Windows 日常软件货架。只走 [winget](https://github.com/microsoft/winget-cli)，目录自己维护，不是把 `winget search` 整库倒进界面。
 
-当前只是 Tauri 2 空壳：窗口能开、Rust ↔ WebView IPC 能通。界面、目录、安装/升级都还没做。
-
 仓库：https://github.com/InsHomePgup/WinAppShelf
+
+## 技术栈（已定）
+
+仓里现在仍是 Tauri 2 + vanilla-ts 空壳。下面是动工后要用的栈，**尚未接入**。
+
+| 层 | 选择 | 说明 |
+|---|---|---|
+| 壳 | Tauri 2 + Rust | WebView2；`src-tauri` 里 spawn `winget` |
+| 前端 | Vue 3 + Vite + TypeScript | 替换现在的 vanilla `src/` |
+| UI | [shadcn-vue](https://www.shadcn-vue.com/) | 组件拷进仓库；底层 [Reka UI](https://reka-ui.com/) + Tailwind CSS v4 |
+| 包管理 | pnpm | |
+| IPC | `@tauri-apps/api` | `invoke` / `listen`，不走 HTTP |
+
+明确不用：TDesign、Naive UI、Element Plus、Ant Design Vue、UnoCSS（和 Tailwind 只留一套）。
+
+包标识：`com.inshomepgup.winappshelf`
 
 ## 产品边界
 
@@ -20,16 +34,6 @@ Windows 日常软件货架。只走 [winget](https://github.com/microsoft/winget
 - 再做一个 UniGetUI（全包管理器 + 全库搜索）
 - 默认 `winget upgrade --all`
 - Scoop / Chocolatey / pip / npm
-
-## 技术栈
-
-| 层 | 选择 | 说明 |
-|---|---|---|
-| 壳 | Tauri 2 + WebView2 / WebKit | 体积小，Windows 上装完能直接 `winget` |
-| 前端 | Vite + vanilla TypeScript | 方便后面换成 Vue + TDesign |
-| 后端 | Rust（`src-tauri`） | 以后在这里 spawn `winget` |
-
-包标识：`com.inshomepgup.winappshelf`
 
 ## 开发
 
