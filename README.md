@@ -16,11 +16,11 @@ Windows 日常软件货架。只走 [winget](https://github.com/microsoft/winget
 | 状态 | Pinia | 货架、已装、安装队列 |
 | 路由 | Vue Router（`createWebHashHistory`） | 货架 / 详情 / 更新；Tauri 用 hash，不要 history |
 | winget | Rust `std::process::Command` | 只在 `#[tauri::command]` 里 spawn；进度用 `emit` |
+| 数据 | 无数据库 | 货架 `catalog.json`；已装/更新以 `winget` 为准；设置用本地 JSON |
 | 包管理 | pnpm | |
 | IPC | `@tauri-apps/api` | `invoke` / `listen`，前端不直接跑进程 |
 
-明确不用：TDesign、Naive UI、Element Plus、Ant Design Vue、UnoCSS、`tauri-plugin-shell`（前端 spawn）。
-
+明确不用：TDesign、Naive UI、Element Plus、Ant Design Vue、UnoCSS、`tauri-plugin-shell`（前端 spawn）、SQLite / 其它数据库。
 
 包标识：`com.inshomepgup.winappshelf`
 
